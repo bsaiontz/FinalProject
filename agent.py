@@ -228,9 +228,9 @@ def statute_of_limitations(path, state, case_type, incident_year, incident_month
         incident_date = date(incident_year,incident_month,incident_day)
         discovery_date = date(discovery_year,discovery_month,discovery_day)
         if case_type == "medical malpractice":
-            case_note = f"\nNote Date: {date.today()}\n--Case Profile--\nState: {state.upper()}\nCase Type: {case_type.title()}\nAge of Caller on Incident Date: {client_age_incident}\nIncident Date: {incident_date}\nDiscovery Date: {discovery_date}\nStatute of Limitations: {sol_date}, {sol_note}\n{paper_bag}"
+            case_note = f"\n--Blake's Case Note--\nNote Date: {date.today()}\nState: {state.upper()}\nCase Type: {case_type.title()}\nAge of Caller on Incident Date: {client_age_incident}\nIncident Date: {incident_date}\nDiscovery Date: {discovery_date}\nStatute of Limitations: {sol_date}, {sol_note}\n{paper_bag}\n"
         elif case_type == "auto accident":
-            case_note = f"\nNote Date: {date.today()}\n--Case Profile--\nState: {state.upper()}\nCase Type: {case_type.title()}\nAge of Caller on Incident Date: {client_age_incident}\nIncident Date: {incident_date}\nStatute of Limitations: {sol_date}, {sol_note}\n{paper_bag}"
+            case_note = f"\n--Blake's Case Note--\nNote Date: {date.today()}\nState: {state.upper()}\nCase Type: {case_type.title()}\nAge of Caller on Incident Date: {client_age_incident}\nIncident Date: {incident_date}\nStatute of Limitations: {sol_date}, {sol_note}\n{paper_bag}\n"
 
         with open(path, "a") as f:
             f.write(case_note)
@@ -318,7 +318,7 @@ statute_of_limitations_tool = {
 
 
 def case_evaluation(path,state,case_type,incident_date,sol,fault_evaluation,case_value,accept_reject,case_score,case_grade, summary):
-    case_note = f"\nState: {state}\nCase Type: {case_type.title()}\nIncident Date: {incident_date}\nSoL: {sol}\nFault Evaluation: {fault_evaluation}\nPotential Case Value: {case_value}\nCase Grade: {case_grade} ({case_score})\nAccept or Reject?: {accept_reject}\n{summary}"
+    case_note = f"\n--Agent Evaluation--\nState: {state}\nCase Type: {case_type.title()}\nIncident Date: {incident_date}\nSoL: {sol}\nFault Evaluation: {fault_evaluation}\nPotential Case Value: {case_value}\nCase Grade: {case_grade} ({case_score})\nAccept or Reject?: {accept_reject}\n{summary}\n"
     
     with open(path, "a") as f:
         f.write(case_note)
@@ -431,10 +431,9 @@ def main():
         }
     ]
 
-    while True:
-        user_content = input("You: ")
-        messages.append({'role': 'user', 'content': user_content})
-        print(f"Agent: {agent(messages)}\n")
+    user_content = "use both the case evaluation tool and the statute of limitations tool on the fact1 text file."
+    messages.append({'role': 'user', 'content': user_content})
+    print(f"Agent: {agent(messages)}\n")
 
 
 if __name__ == '__main__':
